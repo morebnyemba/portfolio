@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Product } from "@/lib/data";
 import { ArrowUpRight } from "./Icons";
+import ProjectPreview from "./ProjectPreview";
 import Spotlight from "./Spotlight";
 
 export default function ProjectCard({ project, index }: { project: Product; index: number }) {
@@ -19,7 +20,10 @@ export default function ProjectCard({ project, index }: { project: Product; inde
             </span>
           )}
         </div>
-        <h3 className="mt-8 text-2xl font-semibold tracking-tight">{project.name}</h3>
+        <div className="mt-5">
+          <ProjectPreview project={project} />
+        </div>
+        <h3 className="mt-6 text-2xl font-semibold tracking-tight">{project.name}</h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{project.summary}</p>
         <div className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (

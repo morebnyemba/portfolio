@@ -1,14 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { contact } from "@/lib/data";
-import Button from "./Button";
 import { GlobeIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
+import ProjectBrief from "./ProjectBrief";
 import Reveal from "./Reveal";
 
 const channels: { label: string; value: string; href: string; icon: ReactNode; external?: boolean }[] = [
   { label: "WhatsApp", value: "Fastest reply", href: contact.whatsapp, icon: <WhatsAppIcon />, external: true },
   { label: "Call", value: contact.phoneDisplay, href: contact.call, icon: <PhoneIcon /> },
-  { label: "Email", value: contact.email, href: `mailto:${contact.email}`, icon: <MailIcon /> },
   {
     label: "Agency",
     value: new URL(contact.agency).hostname,
@@ -16,6 +15,7 @@ const channels: { label: string; value: string; href: string; icon: ReactNode; e
     icon: <GlobeIcon />,
     external: true,
   },
+  { label: "Email", value: contact.email, href: `mailto:${contact.email}`, icon: <MailIcon /> },
 ];
 
 export default function Contact() {
@@ -27,7 +27,7 @@ export default function Contact() {
           aria-hidden
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-2/20 blur-3xl"
         />
-        <div className="relative grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div className="relative grid gap-12 lg:grid-cols-[1fr_1.15fr]">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Contact</p>
             <h2
@@ -40,31 +40,34 @@ export default function Contact() {
               Tell me what you&apos;re building. I&apos;ll tell you honestly if it&apos;s a good
               idea — and how I&apos;d build it.
             </p>
-            <Button href={contact.whatsapp} external className="mt-8">
-              <WhatsAppIcon />
-              Message me on WhatsApp
-            </Button>
+
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+              {channels.map((c) => (
+                <li key={c.label} className={c.label === "Email" || c.label === "Agency" ? "sm:col-span-2" : undefined}>
+                  <Link
+                    href={c.href}
+                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex items-center gap-3 rounded-2xl border border-border bg-background/60 px-4 py-3 transition-colors hover:border-accent/40 hover:bg-background"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border text-muted transition-colors group-hover:text-accent">
+                      {c.icon}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs text-muted">{c.label}</span>
+                      <span className="block truncate text-sm font-medium">{c.value}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <ul className="grid gap-3">
-            {channels.map((c) => (
-              <li key={c.label}>
-                <Link
-                  href={c.href}
-                  {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex items-center gap-4 rounded-2xl border border-border bg-background/60 px-5 py-4 transition-colors hover:border-accent/40 hover:bg-background"
-                >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border text-muted transition-colors group-hover:text-accent">
-                    {c.icon}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs text-muted">{c.label}</span>
-                    <span className="block truncate font-medium">{c.value}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">
+              Quick brief · ~1 minute
+            </p>
+            <ProjectBrief />
+          </div>
         </div>
       </Reveal>
     </section>

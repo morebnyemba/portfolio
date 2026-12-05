@@ -1,19 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { contact, navLinks as links, profile } from "@/lib/data";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let ticking = false;
 
     function update() {
       setScrolled(window.scrollY > 40);
+
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current)
+        progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
 
       const offset = 120;
       let current = "";
@@ -47,6 +52,11 @@ export default function Nav() {
           : "border-transparent bg-background/40 backdrop-blur-sm"
       }`}
     >
+      <div
+        ref={progressRef}
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent to-accent-2"
+      />
       <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight">
           <span

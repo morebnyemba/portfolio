@@ -134,6 +134,10 @@ export type Product = {
   summary: string;
   tags: string[];
   url?: string;
+  /** Screenshot in /public (e.g. "/work/autowhats.webp"). A styled preview is shown when omitted. */
+  image?: string;
+  /** Brand colour used for the preview mockup. */
+  color: string;
 };
 
 export const products: Product[] = [
@@ -144,6 +148,7 @@ export const products: Product[] = [
       "Multi-tenant WhatsApp automation platform with AI-driven conversational flows, built for businesses that run on chat.",
     tags: ["Python", "Django", "LLM integration", "Multi-tenant"],
     url: "https://autowhats.co.zw",
+    color: "#22c55e",
   },
   {
     name: "Hanna",
@@ -151,6 +156,7 @@ export const products: Product[] = [
     summary:
       "Conversational AI engine for automated, context-aware chat experiences — the brain behind intelligent conversations.",
     tags: ["Python", "LLM integration", "Agents"],
+    color: "#a855f7",
   },
   {
     name: "StayAfrica",
@@ -158,6 +164,7 @@ export const products: Product[] = [
     summary: "Cross-platform travel and booking app built for the African market.",
     tags: ["TypeScript", "React Native"],
     url: "https://stayafrica.app",
+    color: "#f59e0b",
   },
 ];
 
@@ -222,6 +229,13 @@ export const workflow = [
   { step: "03", title: "Build", text: "Iterative delivery with regular demos you can click through." },
   { step: "04", title: "Ship & support", text: "Production deployment, handover, and support after launch." },
 ];
+
+// Options for the project-brief form in the Contact section.
+export const brief = {
+  needs: ["AI / LLM integration", "WhatsApp automation", "Web app", "Mobile app", "Technical support", "Something else"],
+  budgets: ["Under $1k", "$1k – $5k", "$5k – $15k", "$15k+", "Not sure yet"],
+  timelines: ["ASAP", "Within a month", "1–3 months", "Flexible"],
+};
 
 // ---------------------------------------------------------------------------
 // Derived stats (kept in sync with the data above automatically)

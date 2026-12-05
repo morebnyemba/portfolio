@@ -25,7 +25,20 @@ All copy and data lives in **`src/lib/data.ts`** — components only render it:
 | `products`, `clientSites`, `industries` | Work section |
 | `stack` | Stack section |
 | `services`, `workflow` | Services & "How a project runs" |
+| `brief` | Options in the Contact project-brief form |
 | `stats` | Derived automatically from the data above |
+
+### Project screenshots
+
+Each product shows a browser-frame preview. Drop a screenshot into `public/work/`
+(16:10, e.g. 1600×1000 `.webp`) and set `image: "/work/<name>.webp"` on the product —
+until then a styled placeholder in the product's `color` is shown.
+
+## Features
+
+- Interactive hero terminal — try `help`, `projects`, `stack`, `contact`, `hire`
+- Project-brief form that opens WhatsApp or email with a pre-filled message (no backend)
+- Vercel Analytics + Speed Insights (enable both in the Vercel dashboard after deploying)
 
 ## Structure
 

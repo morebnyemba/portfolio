@@ -9,9 +9,15 @@ export type TerminalLine =
 export default function TypingTerminal({
   lines,
   className,
+  onDone,
+  showFinalPrompt = true,
 }: {
   lines: TerminalLine[];
   className?: string;
+  /** Called once every line has been typed out. */
+  onDone?: () => void;
+  /** Show an idle blinking prompt after the last line. */
+  showFinalPrompt?: boolean;
 }) {
   const [lineIndex, setLineIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
@@ -50,6 +56,11 @@ export default function TypingTerminal({
   }, [lineIndex, charIndex, lines]);
 
   const finished = lineIndex >= lines.length;
+
+  useEffect(() => {
+    if (finished) onDone?.();
+  }, [finished, onDone]);
+
   const current = !finished ? lines[lineIndex] : undefined;
 
   return (
@@ -70,7 +81,7 @@ export default function TypingTerminal({
             <span className="cursor-blink">▌</span>
           </p>
         )}
-        {finished && (
+        {finished && showFinalPrompt && (
           <p className="mt-5">
             <span>$ </span>
             <span className="cursor-blink">▌</span>
