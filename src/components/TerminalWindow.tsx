@@ -8,8 +8,8 @@ export default function TerminalWindow({
   children: ReactNode;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-border shadow-2xl shadow-black/60">
-      <div className="relative z-10 flex items-center gap-2 border-b border-white/10 bg-black/40 px-4 py-3">
+    <div className="relative overflow-hidden rounded-xl border border-slate-800 shadow-2xl shadow-sky-900/20">
+      <div className="relative z-10 flex items-center gap-2 border-b border-white/10 bg-[#0b1626] px-4 py-3">
         <span className="h-3 w-3 rounded-full bg-[#ff5f56]" />
         <span className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
         <span className="h-3 w-3 rounded-full bg-[#27c93f]" />

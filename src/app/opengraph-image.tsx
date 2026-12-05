@@ -16,10 +16,10 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#05060a",
+          background: "#ffffff",
           backgroundImage:
-            "radial-gradient(ellipse 70% 60% at 50% 0%, rgba(251,146,60,0.22), transparent 70%), radial-gradient(circle at 100% 100%, rgba(99,102,241,0.25), transparent 50%)",
-          color: "#e7e9ee",
+            "radial-gradient(ellipse 60% 60% at 20% 0%, rgba(125,211,252,0.55), rgba(125,211,252,0) 70%), radial-gradient(circle at 100% 100%, rgba(134,239,172,0.55), rgba(134,239,172,0) 55%)",
+          color: "#0b1d2e",
           fontFamily: "sans-serif",
         }}
       >
@@ -29,11 +29,11 @@ export default function OpengraphImage() {
               width: 64,
               height: 64,
               borderRadius: 14,
-              background: "linear-gradient(135deg, #fb923c, #6366f1)",
+              background: "linear-gradient(135deg, #0ea5e9, #22c55e)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#05060a",
+              color: "#ffffff",
               fontSize: 26,
               fontWeight: 700,
             }}
@@ -48,7 +48,7 @@ export default function OpengraphImage() {
             <span style={{ marginRight: 20 }}>{profile.headline.lead}</span>
             <span
               style={{
-                backgroundImage: "linear-gradient(90deg, #fb923c, #6366f1)",
+                backgroundImage: "linear-gradient(90deg, #0ea5e9, #22c55e)",
                 backgroundClip: "text",
                 color: "transparent",
                 marginRight: 20,
@@ -58,13 +58,13 @@ export default function OpengraphImage() {
             </span>
             <span>{profile.headline.tail}</span>
           </div>
-          <div style={{ marginTop: 28, fontSize: 28, color: "#8b93a7" }}>{profile.role}</div>
+          <div style={{ marginTop: 28, fontSize: 28, color: "#56687a" }}>{profile.role}</div>
         </div>
 
-        <div style={{ display: "flex", gap: 48, fontSize: 22, color: "#8b93a7" }}>
+        <div style={{ display: "flex", gap: 48, fontSize: 22, color: "#56687a" }}>
           {stats.slice(0, 3).map((s) => (
             <div key={s.label} style={{ display: "flex", gap: 10, alignItems: "baseline" }}>
-              <span style={{ color: "#e7e9ee", fontSize: 34, fontWeight: 700 }}>{s.value}</span>
+              <span style={{ color: "#0b1d2e", fontSize: 34, fontWeight: 700 }}>{s.value}</span>
               {s.label}
             </div>
           ))}

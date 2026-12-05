@@ -25,7 +25,7 @@ export default function Section({
       <div className="mx-auto max-w-6xl">
         <Reveal className="max-w-2xl">
           <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            <span aria-hidden className="h-px w-8 bg-accent/60" />
+            <span aria-hidden className="h-px w-8 bg-gradient-to-r from-sky-400 to-green-500" />
             {eyebrow}
           </p>
           <h2

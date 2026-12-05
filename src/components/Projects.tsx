@@ -15,6 +15,7 @@ export default function Projects() {
       id="work"
       eyebrow="Selected work"
       title="Products I've built and the platforms I run."
+      className="bg-surface"
       description="My own products, shipped and operating in production — plus client platforms built and maintained through Slyker Tech."
     >
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -30,7 +31,7 @@ export default function Projects() {
           <h3 className="text-xl font-semibold tracking-tight">Client &amp; professional websites</h3>
           <span className="font-mono text-xs text-muted">{clientSites.length} live</span>
         </div>
-        <ul className="mt-6 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface/60">
+        <ul className="mt-6 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white">
           {clientSites.map((site) => (
             <li key={site.url}>
               <Link

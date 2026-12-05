@@ -31,14 +31,14 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 hidden sm:block"
         style={{
           background:
-            "radial-gradient(500px circle at var(--mx, 70%) var(--my, 20%), color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%)",
+            "radial-gradient(500px circle at var(--mx, 70%) var(--my, 20%), color-mix(in srgb, var(--sky) 30%, transparent), transparent 70%)",
         }}
       />
       <div aria-hidden className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-40" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs text-muted backdrop-blur">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-white/80 px-4 py-1.5 text-xs text-muted shadow-sm backdrop-blur">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -67,10 +67,10 @@ export default function Hero() {
 
           <dl className="mt-14 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.label} className="bg-background/80 px-4 py-4 backdrop-blur">
+              <div key={s.label} className="bg-white/85 px-4 py-4 backdrop-blur">
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <span className="block text-2xl font-semibold tracking-tight">{s.value}</span>
+                  <span className="gradient-text block text-2xl font-semibold tracking-tight">{s.value}</span>
                   <span className="mt-1 block text-xs leading-snug text-muted">{s.label}</span>
                 </dd>
               </div>
@@ -81,7 +81,7 @@ export default function Hero() {
         <div className="relative">
           <div
             aria-hidden
-            className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-accent/20 via-transparent to-accent-2/25 blur-2xl"
+            className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-sky/50 via-transparent to-mint/50 blur-2xl"
           />
           <HeroTerminal />
         </div>

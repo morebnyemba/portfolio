@@ -17,7 +17,7 @@ export default function HeroNetwork() {
     <svg
       viewBox="0 0 800 400"
       preserveAspectRatio="xMidYMid slice"
-      className="hero-network pointer-events-none absolute inset-0 h-full w-full opacity-[0.35]"
+      className="hero-network pointer-events-none absolute inset-0 h-full w-full opacity-60"
       aria-hidden="true"
     >
       {links.map(([a, b], i) => (
@@ -28,7 +28,7 @@ export default function HeroNetwork() {
           y1={nodes[a].y}
           x2={nodes[b].x}
           y2={nodes[b].y}
-          stroke="var(--accent-2)"
+          stroke="var(--sky)"
           strokeWidth="1"
           style={{ animationDelay: `${(i % 6) * 0.3}s` }}
         />
@@ -40,7 +40,7 @@ export default function HeroNetwork() {
           cx={n.x}
           cy={n.y}
           r="2.4"
-          fill="var(--accent)"
+          fill="var(--accent-2)"
           style={{ animationDelay: `${(i % 7) * 0.4}s` }}
         />
       ))}

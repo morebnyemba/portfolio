@@ -33,7 +33,7 @@ export default function About() {
         </Reveal>
 
         <Reveal delay={120} className="space-y-4">
-          <div className="rounded-2xl border border-border bg-surface p-6">
+          <div className="rounded-2xl border border-border bg-gradient-to-br from-sky-50 to-white p-6">
             <h3 className="font-mono text-xs uppercase tracking-widest text-muted">Currently</h3>
             <ul className="mt-4 space-y-3">
               {profile.roles.map((r) => (
@@ -55,14 +55,14 @@ export default function About() {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-border bg-surface p-6">
+          <div className="rounded-2xl border border-border bg-gradient-to-br from-green-50 to-white p-6">
             <h3 className="font-mono text-xs uppercase tracking-widest text-muted">
               Open for
             </h3>
             <ul className="mt-4 space-y-3">
               {profile.focus.map((f) => (
                 <li key={f} className="flex gap-3 text-sm">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-2" />
                   {f}
                 </li>
               ))}

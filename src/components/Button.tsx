@@ -5,8 +5,8 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-foreground text-background hover:bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_8px_24px_-8px_rgba(251,146,60,0.45)]",
-  secondary: "border border-border bg-surface/60 text-foreground hover:border-muted/40 hover:bg-surface-hover",
+    "btn-primary font-semibold",
+  secondary: "border border-border bg-white text-foreground hover:border-sky hover:bg-surface-hover",
   ghost: "text-muted hover:text-foreground",
 };
 

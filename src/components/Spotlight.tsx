@@ -6,8 +6,8 @@ export default function Spotlight({
   children,
   className,
   size = 220,
-  color = "var(--accent)",
-  opacity = 20,
+  color = "var(--sky)",
+  opacity = 35,
 }: {
   children: ReactNode;
   className?: string;

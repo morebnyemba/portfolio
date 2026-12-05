@@ -7,7 +7,7 @@ import Spotlight from "./Spotlight";
 export default function ProjectCard({ project, index }: { project: Product; index: number }) {
   const card = (
     <Spotlight className="h-full rounded-2xl">
-      <article className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent/40 group-hover:shadow-xl group-hover:shadow-black/40">
+      <article className="flex h-full flex-col rounded-2xl border border-border bg-white p-6 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-sky group-hover:shadow-xl group-hover:shadow-sky-900/10">
         <div className="flex h-5 items-center justify-between gap-4">
           <span className="font-mono text-xs text-muted">
             {String(index + 1).padStart(2, "0")} · {project.category}
@@ -29,7 +29,7 @@ export default function ProjectCard({ project, index }: { project: Product; inde
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-border bg-background/50 px-2.5 py-1 text-xs text-muted"
+              className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-muted"
             >
               {tag}
             </span>

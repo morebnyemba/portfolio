@@ -5,7 +5,7 @@ import { brief, contact } from "@/lib/data";
 import { MailIcon, WhatsAppIcon } from "./Icons";
 
 const field =
-  "w-full rounded-xl border border-border bg-background/70 px-4 py-3 text-sm text-foreground placeholder:text-muted/70 outline-none transition-colors focus:border-accent/60 focus:ring-2 focus:ring-accent/20";
+  "w-full rounded-xl border border-border bg-white px-4 py-3 text-sm text-foreground placeholder:text-muted/70 outline-none transition-colors focus:border-sky focus:ring-2 focus:ring-sky/40";
 
 /**
  * Collects a short project brief and hands it off to WhatsApp or email as a
@@ -62,7 +62,7 @@ export default function ProjectBrief() {
   return (
     <form
       onSubmit={sendWhatsApp}
-      className="rounded-2xl border border-border bg-background/60 p-5 backdrop-blur sm:p-6"
+      className="rounded-2xl border border-border bg-white/80 p-5 shadow-sm backdrop-blur sm:p-6"
       aria-label="Project brief"
     >
       <fieldset>
@@ -78,7 +78,7 @@ export default function ProjectBrief() {
                 onClick={() => toggle(n)}
                 className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
                   on
-                    ? "border-accent bg-accent/15 text-foreground"
+                    ? "border-accent-2 bg-mint/40 text-foreground"
                     : "border-border text-muted hover:border-muted/50 hover:text-foreground"
                 }`}
               >
@@ -139,7 +139,7 @@ export default function ProjectBrief() {
       <div className="mt-5 flex flex-wrap gap-3">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-colors hover:bg-white"
+          className="inline-flex items-center gap-2 btn-primary rounded-full px-5 py-3 text-sm font-semibold transition-colors"
         >
           <WhatsAppIcon />
           Send via WhatsApp

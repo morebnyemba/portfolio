@@ -156,7 +156,7 @@ export const products: Product[] = [
     summary:
       "Conversational AI engine for automated, context-aware chat experiences — the brain behind intelligent conversations.",
     tags: ["Python", "LLM integration", "Agents"],
-    color: "#a855f7",
+    color: "#38bdf8",
   },
   {
     name: "StayAfrica",
@@ -164,7 +164,7 @@ export const products: Product[] = [
     summary: "Cross-platform travel and booking app built for the African market.",
     tags: ["TypeScript", "React Native"],
     url: "https://stayafrica.app",
-    color: "#f59e0b",
+    color: "#14b8a6",
   },
 ];
 

@@ -21,11 +21,11 @@ const channels: { label: string; value: string; href: string; icon: ReactNode; e
 export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 px-6 py-24 sm:py-28">
-      <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-border bg-surface px-6 py-14 sm:px-14 sm:py-20">
+      <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-sky/60 bg-gradient-to-br from-sky-50 via-white to-green-50 px-6 py-14 sm:px-14 sm:py-20">
         <div aria-hidden className="glow pointer-events-none absolute inset-0" />
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-2/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-mint/40 blur-3xl"
         />
         <div className="relative grid gap-12 lg:grid-cols-[1fr_1.15fr]">
           <div>
@@ -47,7 +47,7 @@ export default function Contact() {
                   <Link
                     href={c.href}
                     {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group flex items-center gap-3 rounded-2xl border border-border bg-background/60 px-4 py-3 transition-colors hover:border-accent/40 hover:bg-background"
+                    className="group flex items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3 transition-colors hover:border-sky hover:shadow-sm"
                   >
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border text-muted transition-colors group-hover:text-accent">
                       {c.icon}

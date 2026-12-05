@@ -48,20 +48,20 @@ export default function Nav() {
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
         scrolled
-          ? "border-border/80 bg-background/90 shadow-lg shadow-black/20 backdrop-blur"
+          ? "border-border/80 bg-background/90 shadow-sm shadow-sky-900/5 backdrop-blur"
           : "border-transparent bg-background/40 backdrop-blur-sm"
       }`}
     >
       <div
         ref={progressRef}
         aria-hidden
-        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent to-accent-2"
+        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-sky-400 to-green-500"
       />
       <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight">
           <span
             aria-hidden
-            className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 font-mono text-xs font-bold text-background"
+            className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-sky-400 to-green-500 font-mono text-xs font-bold text-white"
           >
             MN
           </span>
@@ -102,7 +102,7 @@ export default function Nav() {
             href={contact.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="hidden rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-white md:inline-block"
+            className="btn-primary hidden rounded-full px-4 py-2 text-sm font-semibold md:inline-block"
           >
             Start a project
           </Link>
@@ -144,7 +144,7 @@ export default function Nav() {
               target="_blank"
               rel="noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background"
+              className="btn-primary rounded-full px-4 py-2 text-sm font-semibold"
             >
               WhatsApp
             </Link>

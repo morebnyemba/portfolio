@@ -14,8 +14,8 @@ export default function Stack() {
       <div className="grid gap-4 sm:grid-cols-2">
         {stack.map((group, i) => (
           <Reveal key={group.title} delay={i * 80} className="h-full">
-            <Spotlight className="h-full rounded-2xl" color="var(--accent-2)">
-              <div className="h-full rounded-2xl border border-border bg-surface p-6 transition-colors duration-300 group-hover:border-accent-2/40">
+            <Spotlight className="h-full rounded-2xl" color="var(--mint)" opacity={30}>
+              <div className="h-full rounded-2xl border border-border bg-white p-6 transition-colors duration-300 group-hover:border-mint">
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="text-lg font-semibold tracking-tight">{group.title}</h3>
                   <span className="font-mono text-xs text-muted">
@@ -27,7 +27,7 @@ export default function Stack() {
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-lg border border-border bg-background/60 px-3 py-1.5 font-mono text-xs text-foreground/85"
+                      className="rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-foreground/85"
                     >
                       {item}
                     </li>

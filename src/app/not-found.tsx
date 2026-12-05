@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="mt-4 text-muted">That route doesn&apos;t exist — but the rest of the site does.</p>
       <Link
         href="/"
-        className="mt-8 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background"
+        className="mt-8 btn-primary rounded-full px-5 py-3 text-sm font-semibold"
       >
         Back home
       </Link>
