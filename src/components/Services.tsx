@@ -1,61 +1,72 @@
-import Link from "next/link";
-import { contact, services } from "@/lib/data";
+import { contact, services, workflow } from "@/lib/data";
+import Button from "./Button";
+import { CheckIcon, WhatsAppIcon } from "./Icons";
 import Reveal from "./Reveal";
-import Spotlight from "./Spotlight";
-import StackedSection from "./StackedSection";
+import Section from "./Section";
 
 export default function Services() {
   return (
-    <StackedSection
-      id="support"
-      z={40}
-      top="top-20"
-      maxWidthClassName="max-w-5xl"
-      pullUpClassName="sm:-mt-[700px]"
+    <Section
+      id="services"
+      eyebrow="Services"
+      title="Ways to work together."
+      description="Scoped project builds, or hourly technical support when something needs fixing — debugging, a deployment, a server on fire."
     >
-      <h2 className="text-sm font-medium uppercase tracking-widest text-accent">
-        Technical Support
-      </h2>
-      <p className="mt-4 max-w-xl text-muted">
-        Need a hand outside of a full project — debugging, a deployment, a server on fire?
-        Hourly technical assistance is available, remote or on-site.
-      </p>
-
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-3">
         {services.map((service, i) => (
-          <Reveal key={service.name} delay={i * 80}>
-            <Spotlight className="rounded-2xl" color="var(--accent-2)">
-              <div className="rounded-2xl border border-border bg-surface p-6 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent-2/40 group-hover:shadow-xl group-hover:shadow-black/40">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-medium">{service.name}</h3>
-                  <p className="whitespace-nowrap">
-                    <span className="text-2xl font-semibold text-accent">{service.price}</span>
-                    <span className="text-sm text-muted">{service.unit}</span>
-                  </p>
-                </div>
-                <p className="mt-2 text-sm text-muted">{service.description}</p>
-              </div>
-            </Spotlight>
+          <Reveal key={service.name} delay={i * 80} className="h-full">
+            <div
+              className={`relative flex h-full flex-col rounded-2xl border p-6 ${
+                service.featured
+                  ? "border-accent/40 bg-gradient-to-b from-accent/10 to-surface"
+                  : "border-border bg-surface"
+              }`}
+            >
+              {service.featured && (
+                <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-0.5 text-[11px] font-medium text-background">
+                  Most requested
+                </span>
+              )}
+              <h3 className="font-medium">{service.name}</h3>
+              <p className="mt-4 flex items-baseline gap-1.5">
+                <span className="text-4xl font-semibold tracking-tight">{service.price}</span>
+                {service.unit && <span className="text-sm text-muted">{service.unit}</span>}
+              </p>
+              <p className="mt-3 text-sm text-muted">{service.description}</p>
+              <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-6">
+                {service.includes.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm">
+                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Button
+                href={contact.whatsapp}
+                external
+                variant={service.featured ? "primary" : "secondary"}
+                className="mt-8 w-full"
+              >
+                <WhatsAppIcon />
+                {service.featured ? "Discuss a project" : "Book support"}
+              </Button>
+            </div>
           </Reveal>
         ))}
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-4">
-        <Link
-          href={contact.whatsapp}
-          target="_blank"
-          rel="noreferrer"
-          className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
-        >
-          WhatsApp
-        </Link>
-        <Link
-          href={contact.call}
-          className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:bg-surface"
-        >
-          Call {contact.phoneDisplay}
-        </Link>
-      </div>
-    </StackedSection>
+      <Reveal className="mt-20">
+        <h3 className="text-xl font-semibold tracking-tight">How a project runs</h3>
+        <ol className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {workflow.map((s) => (
+            <li key={s.step} className="bg-surface p-6">
+              <span className="font-mono text-xs text-accent">{s.step}</span>
+              <p className="mt-3 font-medium">{s.title}</p>
+              <p className="mt-2 text-sm text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+    </Section>
   );
 }

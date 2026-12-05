@@ -2,15 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { contact } from "@/lib/data";
-
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#stack", label: "Stack" },
-  { href: "#work", label: "Work" },
-  { href: "#support", label: "Support" },
-  { href: "#contact", label: "Contact" },
-];
+import { contact, navLinks as links, profile } from "@/lib/data";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -55,12 +47,19 @@ export default function Nav() {
           : "border-transparent bg-background/40 backdrop-blur-sm"
       }`}
     >
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <Link href="#top" className="font-semibold tracking-tight">
-          Moreblessing Nyemba
+      <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <Link href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight">
+          <span
+            aria-hidden
+            className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 font-mono text-xs font-bold text-background"
+          >
+            MN
+          </span>
+          <span className="hidden sm:inline">{profile.name}</span>
+          <span className="sm:hidden">{profile.firstName}</span>
         </Link>
 
-        <div className="hidden items-center gap-8 text-sm sm:flex">
+        <div className="hidden items-center gap-8 text-sm md:flex">
           {links.map((link) => {
             const active = activeId === link.href.slice(1);
             return (
@@ -85,7 +84,7 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <Link
             href={contact.call}
-            className="hidden text-sm text-muted transition-colors hover:text-foreground sm:inline"
+            className="hidden text-sm text-muted transition-colors hover:text-foreground lg:inline"
           >
             {contact.phoneDisplay}
           </Link>
@@ -93,7 +92,7 @@ export default function Nav() {
             href={contact.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="hidden rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:bg-surface-hover sm:inline-block"
+            className="hidden rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-white md:inline-block"
           >
             Start a project
           </Link>
@@ -102,7 +101,7 @@ export default function Nav() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
-            className="grid h-9 w-9 place-items-center rounded-full border border-border transition-colors hover:bg-surface sm:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full border border-border transition-colors hover:bg-surface md:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75">
               {mobileOpen ? (
@@ -116,7 +115,7 @@ export default function Nav() {
       </nav>
 
       {mobileOpen && (
-        <div className="border-t border-border bg-background px-6 py-4 sm:hidden">
+        <div className="border-t border-border bg-background px-6 py-4 md:hidden">
           <div className="flex flex-col gap-4 text-sm">
             {links.map((link) => (
               <Link

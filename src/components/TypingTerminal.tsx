@@ -54,22 +54,29 @@ export default function TypingTerminal({
 
   return (
     <div className={className}>
-      {lines.slice(0, lineIndex).map((line, i) => (
-        <StaticLine key={i} line={line} />
-      ))}
-      {current?.type === "cmd" && (
-        <p className={current.gapBefore ? "mt-5" : undefined}>
-          <span>$ </span>
-          <span>{current.text.slice(0, charIndex)}</span>
-          <span className="cursor-blink">▌</span>
-        </p>
-      )}
-      {finished && (
-        <p className="mt-5">
-          <span>$ </span>
-          <span className="cursor-blink">▌</span>
-        </p>
-      )}
+      <div className="sr-only">
+        {lines.map((line, i) => (
+          <p key={i}>{line.type === "cmd" ? `$ ${line.text}` : line.text}</p>
+        ))}
+      </div>
+      <div aria-hidden>
+        {lines.slice(0, lineIndex).map((line, i) => (
+          <StaticLine key={i} line={line} />
+        ))}
+        {current?.type === "cmd" && (
+          <p className={current.gapBefore ? "mt-5" : undefined}>
+            <span>$ </span>
+            <span>{current.text.slice(0, charIndex)}</span>
+            <span className="cursor-blink">▌</span>
+          </p>
+        )}
+        {finished && (
+          <p className="mt-5">
+            <span>$ </span>
+            <span className="cursor-blink">▌</span>
+          </p>
+        )}
+      </div>
     </div>
   );
 }

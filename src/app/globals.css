@@ -24,9 +24,23 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--foreground);
+}
+
+.hero-fade {
+  background: linear-gradient(to bottom, transparent, var(--background));
 }
 
 .gradient-text {
@@ -118,6 +132,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .cursor-blink,
   .hero-network .node,
   .hero-network .link {

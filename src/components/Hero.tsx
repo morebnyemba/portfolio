@@ -1,17 +1,22 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, type MouseEvent } from "react";
-import { contact, products } from "@/lib/data";
+import { contact, products, profile, stack, stats } from "@/lib/data";
+import Button from "./Button";
 import HeroNetwork from "./HeroNetwork";
+import { ArrowRight, WhatsAppIcon } from "./Icons";
 import TerminalWindow from "./TerminalWindow";
 import TypingTerminal, { type TerminalLine } from "./TypingTerminal";
 
+const ai = stack.find((g) => g.title.startsWith("AI"));
+
 const statusLines: TerminalLine[] = [
   { type: "cmd", text: "status --live" },
-  { type: "out", text: `✓ ${products.length} production systems shipping right now` },
-  { type: "out", text: "✓ AI integrations: OpenAI · Anthropic Claude · agentic workflows" },
-  { type: "out", text: "✓ Availability: open for new projects, not a role" },
+  { type: "out", text: `✓ ${products.length} products in production` },
+  { type: "out", text: `✓ AI: ${ai?.items[0] ?? "LLM integrations"}` },
+  { type: "out", text: "✓ Availability: open for new projects" },
+  { type: "cmd", text: "deploy --prod", gapBefore: true },
+  { type: "out", text: "→ build ok · tests ok · shipped", dim: true },
 ];
 
 export default function Hero() {
@@ -30,62 +35,68 @@ export default function Hero() {
       id="top"
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="glow relative overflow-hidden px-6 pb-20 pt-20 sm:pt-28"
+      className="glow relative overflow-hidden px-6 pb-24 pt-16 sm:pt-24 lg:pb-32"
     >
       <HeroNetwork />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 hidden opacity-90 sm:block"
+        className="pointer-events-none absolute inset-0 hidden sm:block"
         style={{
           background:
-            "radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%)",
+            "radial-gradient(500px circle at var(--mx, 70%) var(--my, 20%), color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%)",
         }}
       />
-      <div className="relative mx-auto max-w-3xl text-center">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs text-muted">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-          </span>
-          Open for new projects — not looking for a role
+      <div aria-hidden className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-40" />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs text-muted backdrop-blur">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            {profile.availability}
+          </div>
+
+          <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+            {profile.headline.lead}{" "}
+            <span className="gradient-text whitespace-nowrap">{profile.headline.accent}</span>{" "}
+            {profile.headline.tail}
+          </h1>
+
+          <p className="mt-6 max-w-xl text-pretty text-lg text-muted">{profile.intro}</p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Button href={contact.whatsapp} external>
+              <WhatsAppIcon />
+              Start a project
+            </Button>
+            <Button href="#work" variant="secondary">
+              See my work
+              <ArrowRight />
+            </Button>
+          </div>
+
+          <dl className="mt-14 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="bg-background/80 px-4 py-4 backdrop-blur">
+                <dt className="sr-only">{s.label}</dt>
+                <dd>
+                  <span className="block text-2xl font-semibold tracking-tight">{s.value}</span>
+                  <span className="mt-1 block text-xs leading-snug text-muted">{s.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">
-          Full-stack engineering,{" "}
-          <span className="gradient-text whitespace-nowrap">AI-native</span> by default.
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-xl text-balance text-lg text-muted">
-          I design and ship production systems end to end — backends, frontends, and the
-          LLM integrations that turn a product into something genuinely intelligent.
-        </p>
-
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href={contact.whatsapp}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
-          >
-            Let&apos;s talk on WhatsApp
-          </Link>
-          <Link
-            href={contact.call}
-            className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:bg-surface"
-          >
-            Call {contact.phoneDisplay}
-          </Link>
-          <Link
-            href={`mailto:${contact.email}`}
-            className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:bg-surface"
-          >
-            Email me
-          </Link>
-        </div>
-
-        <div className="mx-auto mt-12 max-w-lg text-left">
+        <div className="relative">
+          <div
+            aria-hidden
+            className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-accent/20 via-transparent to-accent-2/25 blur-2xl"
+          />
           <TerminalWindow title="moreblessing@dev: ~">
-            <TypingTerminal lines={statusLines} />
+            <TypingTerminal lines={statusLines} className="min-h-[13.5rem]" />
           </TerminalWindow>
         </div>
       </div>

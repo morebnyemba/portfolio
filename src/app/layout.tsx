@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { site } from "@/lib/data";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,27 +13,36 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://morebnyemba.slykertech.net";
-const title = "Moreblessing Nyemba — Full-Stack Engineer & AI Integrations";
-const description =
-  "Full-stack engineer building production systems across FinTech, WhatsApp automation, and AI/LLM integrations. Not looking for a role — open for project work.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title,
-  description,
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.title,
+    template: `%s — ${site.name}`,
+  },
+  description: site.description,
+  keywords: site.keywords,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title,
-    description,
-    url: siteUrl,
-    siteName: "Moreblessing Nyemba",
+    title: site.title,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
+    locale: site.locale,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title,
-    description,
+    title: site.title,
+    description: site.description,
   },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#05060a",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

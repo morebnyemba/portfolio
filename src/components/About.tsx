@@ -1,39 +1,76 @@
-import StackedSection from "./StackedSection";
-import TerminalWindow from "./TerminalWindow";
-import TypingTerminal, { type TerminalLine } from "./TypingTerminal";
-
-const lines: TerminalLine[] = [
-  { type: "cmd", text: "whoami" },
-  { type: "out", text: "Moreblessing Nyemba — Full-Stack Engineer, AI Integrations" },
-  { type: "cmd", text: "cat mission.txt", gapBefore: true },
-  {
-    type: "out",
-    text: "I build production systems end to end — backend architecture, API design, database performance, and the frontends that sit on top of them. My work spans multi-tenant SaaS, WhatsApp-based automation at scale, and client platforms across FinTech, travel, and logistics, with deep, hands-on expertise wiring AI and LLM tooling into real products, not just prototypes.",
-    dim: true,
-  },
-  { type: "cmd", text: "cat credentials.txt", gapBefore: true },
-  {
-    type: "out",
-    text: "Founder, Slyker Tech Web Services — operating multiple production sites for clients across FinTech, travel, and logistics.",
-    dim: true,
-  },
-  { type: "cmd", text: "cat availability.txt", gapBefore: true },
-  {
-    type: "out",
-    text: "Not looking for a role. Open for production-grade AI integrations, conversational automation platforms, and full-stack builds done right.",
-    dim: true,
-  },
-];
+import Link from "next/link";
+import { industries, profile } from "@/lib/data";
+import { ArrowUpRight, CheckIcon } from "./Icons";
+import Reveal from "./Reveal";
+import Section from "./Section";
 
 export default function About() {
   return (
-    <StackedSection id="about" z={10} top="top-20" spacerClassName="h-[65vh]">
-      <h2 className="text-sm font-medium uppercase tracking-widest text-accent">About</h2>
-      <div className="mt-6">
-        <TerminalWindow title="moreblessing@dev: ~/about">
-          <TypingTerminal lines={lines} />
-        </TerminalWindow>
+    <Section
+      id="about"
+      eyebrow="About"
+      title={
+        <>
+          Production systems, <span className="text-muted">not prototypes.</span>
+        </>
+      }
+    >
+      <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <Reveal className="space-y-5 text-lg leading-relaxed text-foreground/85">
+          {profile.about.map((p) => (
+            <p key={p.slice(0, 24)}>{p}</p>
+          ))}
+          <div className="flex flex-wrap gap-2 pt-3">
+            {industries.map((i) => (
+              <span
+                key={i}
+                className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted"
+              >
+                {i}
+              </span>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal delay={120} className="space-y-4">
+          <div className="rounded-2xl border border-border bg-surface p-6">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-muted">Currently</h3>
+            <ul className="mt-4 space-y-3">
+              {profile.roles.map((r) => (
+                <li key={r.org}>
+                  <Link
+                    href={r.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4"
+                  >
+                    <span>
+                      <span className="block font-medium">{r.title}</span>
+                      <span className="text-sm text-muted">{r.org}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-muted transition-colors group-hover:text-accent" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-surface p-6">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-muted">
+              Open for
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {profile.focus.map((f) => (
+                <li key={f} className="flex gap-3 text-sm">
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 border-t border-border pt-4 text-xs text-muted">{profile.location}</p>
+          </div>
+        </Reveal>
       </div>
-    </StackedSection>
+    </Section>
   );
 }

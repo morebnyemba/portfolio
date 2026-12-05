@@ -1,32 +1,43 @@
 import { stack } from "@/lib/data";
-import StackedSection from "./StackedSection";
-import TerminalWindow from "./TerminalWindow";
-import TypingTerminal, { type TerminalLine } from "./TypingTerminal";
-
-function slugify(title: string) {
-  return title.toLowerCase().replace(/ & /g, "-").replace(/\s+/g, "-");
-}
-
-const lines: TerminalLine[] = stack.flatMap((group, i) => [
-  { type: "cmd" as const, text: `ls ./${slugify(group.title)}/`, gapBefore: i > 0 },
-  { type: "out" as const, text: group.items.join("   "), indent: true },
-]);
+import Reveal from "./Reveal";
+import Section from "./Section";
+import Spotlight from "./Spotlight";
 
 export default function Stack() {
   return (
-    <StackedSection
+    <Section
       id="stack"
-      z={20}
-      top="top-20"
-      pullUpClassName="sm:-mt-[720px]"
-      spacerClassName="hidden sm:block sm:h-[35vh]"
+      eyebrow="Stack"
+      title="Tools I reach for."
+      description="A pragmatic, production-tested toolkit — chosen for reliability, not hype."
     >
-      <h2 className="text-sm font-medium uppercase tracking-widest text-accent">Stack</h2>
-      <div className="mt-6">
-        <TerminalWindow title="moreblessing@dev: ~/stack">
-          <TypingTerminal lines={lines} />
-        </TerminalWindow>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {stack.map((group, i) => (
+          <Reveal key={group.title} delay={i * 80} className="h-full">
+            <Spotlight className="h-full rounded-2xl" color="var(--accent-2)">
+              <div className="h-full rounded-2xl border border-border bg-surface p-6 transition-colors duration-300 group-hover:border-accent-2/40">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-lg font-semibold tracking-tight">{group.title}</h3>
+                  <span className="font-mono text-xs text-muted">
+                    ./{group.title.toLowerCase().replace(/ & /g, "-").replace(/\s+/g, "-")}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-muted">{group.summary}</p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-lg border border-border bg-background/60 px-3 py-1.5 font-mono text-xs text-foreground/85"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Spotlight>
+          </Reveal>
+        ))}
       </div>
-    </StackedSection>
+    </Section>
   );
 }
